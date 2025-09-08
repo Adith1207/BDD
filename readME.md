@@ -86,10 +86,14 @@ x1,x2,x3,f
 1,0,1,0
 1,1,0,1
 1,1,1,1
+```
 
+---
+## 🤝 Contributors
 
 | Contributor                                             | Role                                                         |
 | ------------------------------------------------------- | ------------------------------------------------------------ |
 | [Adith](https://github.com/Adith1207)                   | Core functionality implementation and usability improvements |
 | [Karthik Saiharsh](https://github.com/karthik-saiharsh) | Original project creation and foundational architecture      |
 
+---
