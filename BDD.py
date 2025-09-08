@@ -83,4 +83,27 @@ class BinaryDecisionDiagram():
         nodes += [self.one, self.zero]
         self.nodes = nodes
         self.root = self.nodes[1]
+    
+    def simplifyBDD(self):
+        '''Simplifies the BDD'''
+        self.__removeRedundant()
+        self.__removeDuplicates()
+
+    def __removeRedundant(self):
+        '''Removes redundant Nodes, i.e last but one level nodes with same left and right function valuation'''
+        nodes_to_delete = []
+        for i in range(1, len(self.nodes)):
+            if self.nodes[i].left != None and self.nodes[i].right != None:
+                if (self.nodes[i].left==self.nodes[i].right==self.one) or (self.nodes[i].left==self.nodes[i].right==self.zero):
+                    nodes_to_delete.append(self.nodes[i])
+        
+        for node in nodes_to_delete:
+            parent = node.parents[0]
+            child = node.left
+            child.parents.remove(node)
+            if parent.left == node:
+                parent.setLeft(child)
+            else:
+                parent.setRight(child)
+            self.nodes.remove(node)
 
