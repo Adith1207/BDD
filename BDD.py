@@ -106,4 +106,28 @@ class BinaryDecisionDiagram():
             else:
                 parent.setRight(child)
             self.nodes.remove(node)
+    
+    def __removeDuplicates(self):
+        '''Remove all those nodes which are duplicates, i.e 2 different nodes with the same children'''
+        nodes_to_remove = []
+        for i in range(1, len(self.nodes)):
+            for j in range(1, len(self.nodes)):
+                if i != j and (self.nodes[i].left, self.nodes[i].right, self.nodes[j].left, self.nodes[j].right)!=(None, None, None, None):
+                    if (self.nodes[i].left, self.nodes[i].right) == (self.nodes[j].left, self.nodes[j].right):
+                        node_pair = {self.nodes[i], self.nodes[j]}
+                        if node_pair not in nodes_to_remove:
+                            nodes_to_remove.append(node_pair)
+        
+        # Remove the dulicate nodes
+        for node_pair in nodes_to_remove:
+            original, duplicate = node_pair
+            # Make the duplicate node disown it's children
+            duplicate.left.parents.remove(duplicate)
+            duplicate.right.parents.remove(duplicate)
+            if duplicate.parents[0] == duplicate:
+                duplicate.parents[0].setLeft(original)
+            else:
+                duplicate.parents[0].setRight(original)
+            self.nodes.remove(duplicate)
+
 
