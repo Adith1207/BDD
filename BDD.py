@@ -54,4 +54,33 @@ class BinaryDecisionDiagram():
         '''Add in function valuation nodes'''
         for i in range(1, len(truthTable)):
             self.arrayTree += truthTable[i][-1]
+    
+    def buildBDD(self):
+        '''Constructs a Binary Tree from array represenataiotn'''
+        nodes = [None]
+        for i in range(1, len(self.arrayTree)):
+            if not self.arrayTree[i].isdigit():
+                # Add all non leaf nodes to the tree
+                new_node = Node(self.arrayTree[i])
+                if i != 1:
+                    if i % 2 == 0:
+                        nodes[i//2].setLeft(new_node)
+                    else:
+                        nodes[i//2].setRight(new_node)
+                nodes.append(new_node)
+            else:
+                # Maintain only one set of zero and one nodes and reuse them
+                if i%2 == 0:
+                    if self.arrayTree[i] == '1':
+                        nodes[i//2].setLeft(self.one)
+                    else:
+                        nodes[i//2].setLeft(self.zero)
+                else:
+                    if self.arrayTree[i] == '1':
+                        nodes[i//2].setRight(self.one)
+                    else:
+                        nodes[i//2].setRight(self.zero)
+        nodes += [self.one, self.zero]
+        self.nodes = nodes
+        self.root = self.nodes[1]
 
