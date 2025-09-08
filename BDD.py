@@ -29,3 +29,15 @@ class Node():
         self.right = child # Set node as right child
         if child != None:
             child.parents.append(self) # Add current node as parent to child
+
+class BinaryDecisionDiagram():
+    '''Binary Decision Diagram Class'''
+    
+    def __init__(self):
+        self.nodes = [None] # Store all nodes of the BDD
+        self.one = Node("1") # Terminal 1 Node
+        self.zero = Node("0") # Terminal 0 Node
+        self.arrayTree = [None] # Array represenation of the Binary Decision Tree
+        self.variables = [] # Keep track of member variables
+        self.root = None
+
