@@ -15,3 +15,17 @@ class Node():
 
     def __repr__(self):
         return self.varName if self.valuation==None else str(self.valuation)
+    
+    def setLeft(self, child):
+        '''Sets node as left child'''
+        child: Node = child
+        self.left = child # Set node as left child
+        if child != None:
+            child.parents.append(self) # Add current node as parent to child
+
+    def setRight(self, child):
+        '''Sets node as left child'''
+        child: Node = child
+        self.right = child # Set node as right child
+        if child != None:
+            child.parents.append(self) # Add current node as parent to child
