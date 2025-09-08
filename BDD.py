@@ -173,4 +173,12 @@ class BinaryDecisionDiagram():
                 pos += f"{start.__repr__()}' "
             return pos
 
+    def generateExpressionFromCSV(self, path: str, isSOP: bool=True):
+        '''Single function to read a truth table from csv and generate a boolean expression'''
+        self.readCSV(path)
+        self.buildBDD()
+        self.simplifyBDD()
+        print(result:=self.getExpression(isSOP))
+        return result
+
 
