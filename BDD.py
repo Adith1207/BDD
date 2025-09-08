@@ -12,3 +12,6 @@ class Node():
         self.left: Node = None # Left Child
         self.right: Node = None # Right Child
         self.parents: list[Node] = [] # Set of Parents
+
+    def __repr__(self):
+        return self.varName if self.valuation==None else str(self.valuation)
