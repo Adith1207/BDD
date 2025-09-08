@@ -32,7 +32,7 @@ class Node():
 
 class BinaryDecisionDiagram():
     '''Binary Decision Diagram Class'''
-    
+
     def __init__(self):
         self.nodes = [None] # Store all nodes of the BDD
         self.one = Node("1") # Terminal 1 Node
@@ -40,4 +40,18 @@ class BinaryDecisionDiagram():
         self.arrayTree = [None] # Array represenation of the Binary Decision Tree
         self.variables = [] # Keep track of member variables
         self.root = None
+    
+    def readCSV(self, path: str):
+        # Read Truth table from csv
+        with open(path, "r") as data:
+            truthTable = list(csv.reader(data))
+        self.variables += truthTable[0][0:-1]
+        
+        '''Build Tree in Array Form'''
+        for i in range(len(self.variables)):
+            self.arrayTree += ([self.variables[i]] * 2**i)
+        
+        '''Add in function valuation nodes'''
+        for i in range(1, len(truthTable)):
+            self.arrayTree += truthTable[i][-1]
 
