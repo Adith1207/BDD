@@ -23,3 +23,12 @@ Consider the following Truth Table:
 - Using a BDD, we can efficiently represent and synthesize this function into a **Boolean algebra expression**.
 
 ---
+
+
+## 💡 Features
+
+- Load truth table data from a `.csv` file.
+- Generate **Sum of Products (SOP)** or **Product of Sums (POS)** Boolean expressions.
+- Clear, human-readable Boolean algebra output.
+
+---
